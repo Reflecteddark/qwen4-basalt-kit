@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "models": [
+    {
+      "model": "models/Swift-Qwen4-35B-A3B-NVFP4.basalt",
+      "alias": "qwen4-35b-a3b-nvfp4",
+      "gpu": "0",
+      "max-context": 16384,
+      "kv": "int8",
+      "ple-io": "direct",
+      "idle-unload": 600,
+      "max-running": 2,
+      "answer-room": "auto",
+      "thinking-loop-tokens": 128
+    }
+  ],
+  "engine": {
+    "vram-reserve-mib": 700,
+    "ram-reserve-mib": 512,
+    "checkpoint-pool-mib": 1280,
+    "prompt-cache-root": 512,
+    "pool-workers": 4,
+    "expert-profile-save": "profiles/api_16k.prof",
+    "expert-profile-save-every": 3,
+    "script-filter": "ban-cjk",
+    "fit-max-tokens": true,
+    "grammar": true,
+    "reasoning-effort": "none",
+    "resident-budget-gib": 5.2
+  },
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8081
+  }
+}

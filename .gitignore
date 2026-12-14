@@ -1,0 +1,23 @@
+# Secrets and local configs
+.env
+.env.local
+opencode.json
+
+# Model weights, profiles and runtime logs
+models/
+profiles/
+logs/
+*.basalt
+*.gguf
+*.prof
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS
+Thumbs.db
+.DS_Store

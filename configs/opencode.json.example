@@ -1,0 +1,65 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "basalt/qwen4-35b-a3b-nvfp4",
+  "small_model": "basalt/qwen4-35b-a3b-nvfp4",
+  "provider": {
+    "basalt": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Basalt Local (NVFP4 + DFlash2)",
+      "options": {
+        "baseURL": "http://127.0.0.1:8082/v1",
+        "apiKey": "local"
+      },
+      "models": {
+        "qwen4-35b-a3b-nvfp4": {
+          "name": "Swift Qwen4 35B-A3B NVFP4 (Basalt 128K + Vision)",
+          "limit": {
+            "context": 120000,
+            "output": 16384
+          },
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "mcp": {},
+  "tools": {
+    "websearch": false,
+    "webfetch": false,
+    "codesearch": false,
+    "todowrite": false,
+    "todoread": false,
+    "task": false,
+    "skill": false,
+    "lsp": false,
+    "question": false
+  },
+  "permission": {
+    "bash": {
+      "*": "allow",
+      "rm *": "ask",
+      "* rm *": "ask",
+      "del *": "ask",
+      "* del *": "ask",
+      "rmdir *": "ask",
+      "*Remove-Item*": "ask",
+      "*git reset --hard*": "ask",
+      "*git clean*": "ask",
+      "*git checkout -- *": "ask"
+    },
+    "edit": {
+      "*": "allow",
+      ".env": "ask",
+      ".env*": "ask"
+    }
+  }
+}
